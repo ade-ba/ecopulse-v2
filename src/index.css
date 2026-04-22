@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans antialiased; }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply rounded-full bg-sand-300 dark:bg-ink-500; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-clay-500 dark:bg-ink-400; }
+
+  option { @apply bg-sand-50 dark:bg-ink-700 text-clay-700 dark:text-sand-100; }
+}
+
+@layer components {
+  /* Skeleton loader */
+  .skeleton {
+    @apply rounded-xl animate-shimmer;
+    background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.09) 50%, rgba(0,0,0,0.05) 75%);
+    background-size: 200% 100%;
+  }
+  .dark .skeleton {
+    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.04) 75%);
+    background-size: 200% 100%;
+  }
+
+  /* Paper card — light warm feel */
+  .paper {
+    @apply bg-sand-50 dark:bg-ink-700
+           border border-sand-200 dark:border-ink-600
+           rounded-2xl shadow-warm dark:shadow-ink;
+  }
+
+  /* Divider line */
+  .rule {
+    @apply border-t border-sand-200 dark:border-ink-600;
+  }
+
+  /* Label caps */
+  .label-caps {
+    @apply font-mono text-[10px] uppercase tracking-[0.15em] text-clay-400 dark:text-sand-100;
+  }
+
+  .recharts-tooltip-wrapper { outline: none !important; }
+}
